@@ -1,0 +1,2796 @@
+/* ==========================================================================
+   PIRATAS PAILÓN (BOLIVIA) - ULTRA MODERN & DYNAMIC STYLESHEET
+   Aesthetics: Deep Obsidian Glassmorphism, Electric Sunset Gold & Cyan Accents,
+   High-Tech Pirate Emblems, Smooth Micro-Animations & Dynamic Glows
+   ========================================================================== */
+
+:root {
+  /* Brand Palettes */
+  --piratas-gold: #FFAA00;
+  --piratas-fire: #FF5500;
+  --piratas-amber: #FF7B00;
+  --piratas-cyan: #00F0FF;
+  --piratas-neon-green: #00E676;
+  --piratas-danger: #FF3344;
+  
+  /* Primary Action Gradient */
+  --gradient-pirata: linear-gradient(135deg, #FF4500 0%, #FF8800 50%, #FFAA00 100%);
+  --gradient-pirata-hover: linear-gradient(135deg, #E63900 0%, #FF7700 50%, #FF9900 100%);
+  --gradient-cyber-glow: 0 0 28px rgba(255, 115, 0, 0.45);
+  
+  /* Obsidian Dark Backgrounds */
+  --bg-obsidian-app: #06080D;
+  --bg-panel: rgba(12, 16, 24, 0.88);
+  --bg-card: rgba(19, 25, 38, 0.75);
+  --bg-card-hover: rgba(28, 37, 56, 0.9);
+  --bg-card-active: rgba(255, 123, 0, 0.12);
+  --bg-input: #0E121B;
+  
+  /* Borders & Glows */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.16);
+  --border-active: #FFAA00;
+  --border-cyan-glow: 0 0 12px rgba(0, 240, 255, 0.3);
+  
+  /* Typography Colors */
+  --text-main: #FFFFFF;
+  --text-muted: #8E9BAE;
+  --text-dim: #546075;
+  
+  /* Shadows & Curves */
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.7);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --blur-panel: blur(24px);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-full: 9999px;
+  
+  /* Fonts */
+  --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Outfit', 'Syne', sans-serif;
+  --font-brand: 'Syne', 'Outfit', sans-serif;
+}
+
+/* Base Resets */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-main);
+  background-color: var(--bg-obsidian-app);
+  color: var(--text-main);
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   TOP NAVIGATION HEADER
+   ========================================================================== */
+.app-header {
+  height: 66px;
+  padding: 0 24px;
+  background: rgba(8, 11, 17, 0.94);
+  backdrop-filter: var(--blur-panel);
+  -webkit-backdrop-filter: var(--blur-panel);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+  z-index: 1000;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.brand-emblem {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, #1E2536 0%, #101420 100%);
+  border: 2px solid var(--piratas-gold);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 18px rgba(255, 170, 0, 0.45);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.brand-emblem-moto {
+  padding: 0;
+}
+
+.brand-moto-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.brand-logo:hover .brand-emblem {
+  transform: translateY(-1px) scale(1.06);
+  box-shadow: 0 0 26px rgba(255, 170, 0, 0.7), 0 0 12px rgba(0, 240, 255, 0.5);
+  border-color: #FFF;
+}
+
+.brand-logo:hover .brand-moto-img {
+  transform: scale(1.18);
+}
+
+.vehicle-custom-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.searching-moto-img {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--piratas-gold);
+  box-shadow: 0 0 16px rgba(255, 170, 0, 0.6);
+}
+
+.driver-marker-moto {
+  width: 38px;
+  height: 38px;
+  background: #101420;
+  border: 2px solid var(--piratas-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 0 14px rgba(255, 170, 0, 0.6);
+}
+
+.driver-moto-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.emblem-icon {
+  font-size: 19px;
+  color: var(--piratas-gold);
+}
+
+.brand-text-group {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-piratas {
+  font-family: var(--font-brand);
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  background: linear-gradient(90deg, #FFFFFF 0%, #FFAA00 60%, #FF5500 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-sub {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  color: var(--piratas-cyan);
+  margin-top: 3px;
+}
+
+/* Mode Switch: Pasajero / Capitán Chofer */
+.mode-switch-container {
+  display: flex;
+  background: #111622;
+  padding: 4px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.mode-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 7px 16px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-main);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.mode-btn:hover {
+  color: #FFF;
+}
+
+.mode-btn.active {
+  background: var(--gradient-pirata);
+  color: #FFF;
+  box-shadow: 0 4px 16px rgba(255, 123, 0, 0.45);
+}
+
+.mode-btn .pulse-indicator {
+  width: 7px;
+  height: 7px;
+  background: var(--piratas-cyan);
+  border-radius: 50%;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  box-shadow: 0 0 8px var(--piratas-cyan);
+  animation: pulse-dot 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.7; }
+}
+
+/* Header Right Actions */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-btn {
+  background: #131826;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.icon-btn:hover {
+  background: #1C2336;
+  border-color: var(--piratas-gold);
+  color: var(--piratas-gold);
+  transform: translateY(-2px);
+}
+
+.badge-sos {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  background: var(--piratas-danger);
+  color: white;
+  font-size: 8.5px;
+  font-weight: 900;
+  padding: 2px 5px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 8px rgba(255, 51, 68, 0.6);
+}
+
+.user-avatar {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--piratas-gold);
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(255, 170, 0, 0.3);
+  transition: transform 0.2s;
+}
+
+.user-avatar:hover {
+  transform: scale(1.08);
+}
+
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.vip-crown {
+  position: absolute;
+  top: -8px;
+  right: -4px;
+  font-size: 12px;
+  color: var(--piratas-gold);
+  filter: drop-shadow(0 0 4px rgba(255, 170, 0, 0.8));
+}
+
+/* ==========================================================================
+   MAIN VIEWPORT & INTERACTIVE LEAFLET MAP
+   ========================================================================== */
+.main-content {
+  flex: 1;
+  display: flex;
+  position: relative;
+  height: calc(100vh - 66px);
+  overflow: hidden;
+}
+
+.map-wrapper {
+  flex: 1;
+  position: relative;
+  height: 100%;
+  background: #07090E;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  background: #090C12;
+}
+
+/* Modern Dark Leaflet Filter */
+.leaflet-tile {
+  filter: brightness(0.65) invert(1) contrast(3.2) hue-rotate(205deg) saturate(0.35) brightness(0.72);
+}
+
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: #131826 !important;
+  color: #FFF !important;
+  border-color: var(--border-subtle) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #1E263C !important;
+  color: var(--piratas-gold) !important;
+}
+
+/* Floating Controls on Map */
+.map-floating-controls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.map-float-btn {
+  width: 46px;
+  height: 46px;
+  background: rgba(15, 20, 30, 0.92);
+  backdrop-filter: var(--blur-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.map-float-btn:hover {
+  background: #1C2438;
+  color: var(--piratas-gold);
+  border-color: var(--piratas-gold);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 0 16px rgba(255, 170, 0, 0.35);
+}
+
+.map-float-btn .active-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--piratas-cyan);
+  box-shadow: 0 0 8px var(--piratas-cyan);
+}
+
+/* Live Telemetry Chip */
+.pailon-info-chip {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 500;
+  background: rgba(14, 18, 28, 0.9);
+  backdrop-filter: var(--blur-panel);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  border-radius: var(--radius-full);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-lg), var(--border-cyan-glow);
+}
+
+.weather-icon {
+  font-size: 18px;
+}
+
+.weather-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.weather-text .temp {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--piratas-cyan);
+}
+
+.weather-text .city {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.status-badge.live {
+  background: rgba(0, 240, 255, 0.12);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  color: var(--piratas-cyan);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.blinking-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--piratas-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--piratas-cyan);
+  animation: pulse-dot 1.2s infinite;
+}
+
+/* ==========================================================================
+   BOOKING PANEL (DESKTOP SIDEBAR / RESPONSIVE)
+   ========================================================================== */
+.booking-panel {
+  width: 460px;
+  height: 100%;
+  background: var(--bg-panel);
+  backdrop-filter: var(--blur-panel);
+  -webkit-backdrop-filter: var(--blur-panel);
+  border-left: 1px solid var(--border-subtle);
+  z-index: 600;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.panel-drag-handle {
+  display: none;
+  justify-content: center;
+  padding: 12px 0 4px 0;
+  cursor: grab;
+}
+
+.handle-bar {
+  width: 46px;
+  height: 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel-content::-webkit-scrollbar {
+  width: 5px;
+}
+.panel-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+
+.header-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 170, 0, 0.12);
+  border: 1px solid rgba(255, 170, 0, 0.3);
+  color: var(--piratas-gold);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 900;
+  color: #FFF;
+  letter-spacing: -0.4px;
+}
+
+.panel-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+/* Route Input Group */
+.route-input-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  position: relative;
+  margin-top: 14px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.route-indicators {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  padding: 4px 0;
+}
+
+.indicator-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.indicator-dot.origin {
+  background: var(--piratas-cyan);
+  box-shadow: 0 0 10px var(--piratas-cyan);
+}
+
+.indicator-dot.destination {
+  background: var(--piratas-gold);
+  box-shadow: 0 0 10px var(--piratas-gold);
+}
+
+.indicator-line {
+  flex: 1;
+  width: 2px;
+  background: repeating-linear-gradient(to bottom, rgba(255, 170, 0, 0.6) 0, rgba(255, 170, 0, 0.6) 4px, transparent 4px, transparent 8px);
+  margin: 4px 0;
+}
+
+.inputs-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  border: 1.5px solid transparent;
+  transition: all 0.2s;
+}
+
+.input-box:focus-within {
+  border-color: var(--piratas-gold);
+  background: rgba(255, 170, 0, 0.06);
+  box-shadow: 0 0 14px rgba(255, 170, 0, 0.2);
+}
+
+.input-icon {
+  font-size: 15px;
+  margin-right: 10px;
+}
+
+.text-cyan { color: var(--piratas-cyan) !important; }
+.text-gold { color: var(--piratas-gold) !important; }
+.text-neon { color: var(--piratas-neon-green) !important; }
+
+.input-box input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #FFF;
+  font-family: var(--font-main);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.input-box input::placeholder {
+  color: var(--text-dim);
+}
+
+.input-action-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  padding: 4px;
+  font-size: 12px;
+  transition: color 0.2s;
+}
+
+.input-action-btn:hover {
+  color: #FFF;
+}
+
+.swap-locations-btn {
+  width: 38px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.swap-locations-btn:hover {
+  background: var(--piratas-gold);
+  color: #000;
+  transform: rotate(180deg) scale(1.1);
+  box-shadow: 0 0 14px rgba(255, 170, 0, 0.5);
+}
+
+/* Quick Places in Pailón */
+.quick-places-container {
+  margin-top: 14px;
+}
+
+.quick-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-dim);
+  display: block;
+  margin-bottom: 9px;
+}
+
+.quick-chips-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.quick-chips-scroll::-webkit-scrollbar {
+  height: 3px;
+}
+
+.quick-chip-item {
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.quick-chip-item:hover {
+  background: rgba(255, 170, 0, 0.15);
+  border-color: var(--piratas-gold);
+  color: #FFF;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 170, 0, 0.25);
+}
+
+.quick-chip-item i {
+  color: var(--piratas-gold);
+}
+
+/* ==========================================================================
+   FLEET / VEHICLE CARDS
+   ========================================================================== */
+.section-vehicles {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-label {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.tag-guarantee {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--piratas-cyan);
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+}
+
+.vehicle-cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vehicle-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 13px 16px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.vehicle-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-medium);
+  transform: translateY(-2px);
+}
+
+.vehicle-card.active {
+  background: var(--bg-card-active);
+  border-color: var(--piratas-gold);
+  box-shadow: 0 0 20px rgba(255, 170, 0, 0.25);
+}
+
+.vehicle-card.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--gradient-pirata);
+}
+
+.vehicle-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.vehicle-img-box {
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: var(--piratas-gold);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.2s;
+}
+
+.vehicle-card.active .vehicle-img-box {
+  background: rgba(255, 170, 0, 0.18);
+  border-color: var(--piratas-gold);
+  color: var(--piratas-gold);
+  transform: scale(1.05);
+}
+
+.vehicle-info h4 {
+  font-size: 15px;
+  font-weight: 800;
+  color: #FFF;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge-pop {
+  background: var(--gradient-pirata);
+  color: #000;
+  font-size: 9.5px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.vehicle-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.vehicle-meta {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+}
+
+.vehicle-right {
+  text-align: right;
+}
+
+.vehicle-price {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 900;
+  color: #FFF;
+}
+
+.vehicle-price .currency {
+  font-size: 12.5px;
+  color: var(--piratas-gold);
+  margin-right: 2px;
+}
+
+.vehicle-discount-old {
+  font-size: 12px;
+  color: var(--text-dim);
+  text-decoration: line-through;
+  display: block;
+}
+
+.vehicle-eta {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--piratas-cyan);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   PAYMENT & PROMO ROW
+   ========================================================================== */
+.section-payment-promo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.payment-promo-row {
+  display: flex;
+  gap: 10px;
+}
+
+.dropdown-trigger-btn {
+  flex: 1;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dropdown-trigger-btn:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-medium);
+}
+
+.payment-icon-wrapper {
+  font-size: 18px;
+}
+
+.payment-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.payment-label {
+  font-size: 10.5px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.payment-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #FFF;
+}
+
+.chevron-icon {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.promo-trigger-btn {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0 18px;
+  color: var(--text-main);
+  font-family: var(--font-main);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.2s;
+}
+
+.promo-trigger-btn:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--piratas-gold);
+  color: var(--piratas-gold);
+}
+
+.discount-applied-banner {
+  background: rgba(0, 240, 255, 0.12);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #FFF;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.discount-applied-banner i {
+  color: var(--piratas-cyan);
+}
+
+.discount-applied-banner span {
+  flex: 1;
+}
+
+.btn-remove-discount {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   PRIMARY ACTION BUTTON & TRIP SUMMARY
+   ========================================================================== */
+.section-action-btn {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trip-quick-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.trip-quick-stats .stat-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-muted);
+}
+
+.trip-quick-stats .price-stat {
+  color: var(--piratas-gold);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.btn-primary-piratas {
+  width: 100%;
+  height: 54px;
+  background: var(--gradient-pirata);
+  border: none;
+  border-radius: var(--radius-md);
+  color: #000;
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 10px 28px rgba(255, 123, 0, 0.45);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.btn-primary-piratas:hover:not(:disabled) {
+  background: var(--gradient-pirata-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(255, 123, 0, 0.65);
+}
+
+.btn-primary-piratas:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+  background: #252D3D;
+  color: var(--text-dim);
+}
+
+.btn-spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(0, 0, 0, 0.25);
+  border-top-color: #000;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   CAPTAIN / DRIVER DASHBOARD
+   ========================================================================== */
+.driver-panel {
+  background: rgba(10, 14, 22, 0.95);
+}
+
+.driver-dashboard {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.driver-status-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-card);
+}
+
+.driver-profile-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.driver-avatar-ring {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  position: relative;
+  padding: 2px;
+  border: 2px solid var(--piratas-gold);
+  box-shadow: 0 0 14px rgba(255, 170, 0, 0.35);
+}
+
+.driver-avatar-ring img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.online-status-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 13px;
+  height: 13px;
+  background: var(--piratas-neon-green);
+  border: 2px solid #141923;
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--piratas-neon-green);
+}
+
+.driver-details h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: #FFF;
+}
+
+.driver-vehicle-badge {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: block;
+}
+
+.rating-stars {
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.rides-count {
+  color: var(--text-dim);
+  font-weight: normal;
+}
+
+.driver-toggle-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.driver-status-text {
+  font-size: 10px;
+  font-weight: 900;
+  color: var(--piratas-neon-green);
+  letter-spacing: 0.8px;
+}
+
+/* Custom Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 28px;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #242D3E;
+  transition: .3s;
+  border-radius: 34px;
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .3s;
+  border-radius: 50%;
+}
+input:checked + .slider { background-color: var(--piratas-gold); }
+input:checked + .slider:before { transform: translateX(20px); }
+
+/* Driver Metrics */
+.driver-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.metric-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.metric-icon {
+  font-size: 24px;
+}
+
+.metric-data {
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-title {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.metric-value {
+  font-size: 15px;
+  font-weight: 800;
+  color: #FFF;
+}
+
+/* Radar Waiting */
+.driver-radar-box {
+  background: var(--bg-card);
+  border: 1.5px dashed rgba(255, 170, 0, 0.3);
+  border-radius: var(--radius-lg);
+  padding: 32px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.radar-animation {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.radar-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--piratas-gold);
+  opacity: 0;
+  animation: radar-wave 2.6s infinite linear;
+}
+
+.circle-1 { width: 44px; height: 44px; animation-delay: 0s; }
+.circle-2 { width: 76px; height: 76px; animation-delay: 0.9s; }
+.circle-3 { width: 108px; height: 108px; animation-delay: 1.8s; }
+
+@keyframes radar-wave {
+  0% { transform: scale(0.2); opacity: 0.95; }
+  50% { opacity: 0.45; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+.radar-icon {
+  font-size: 28px;
+  color: var(--piratas-gold);
+  z-index: 2;
+  filter: drop-shadow(0 0 10px rgba(255, 170, 0, 0.6));
+}
+
+.driver-radar-box h4 {
+  font-size: 17px;
+  font-weight: 800;
+  color: #FFF;
+}
+
+.driver-radar-box p {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 5px;
+  max-width: 300px;
+}
+
+.btn-secondary-action {
+  margin-top: 18px;
+  background: rgba(255, 170, 0, 0.15);
+  border: 1.5px solid var(--piratas-gold);
+  color: #FFF;
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-main);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s;
+}
+
+.btn-secondary-action:hover {
+  background: var(--piratas-gold);
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 18px rgba(255, 170, 0, 0.4);
+}
+
+/* ==========================================================================
+   MODALS & FLOATING CARDS
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 6, 10, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-card {
+  background: #111520;
+  border: 1.5px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 470px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: slideUp 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #FFF;
+}
+
+.btn-close-modal {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 19px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.btn-close-modal:hover {
+  color: #FFF;
+}
+
+/* Searching Radar Modal */
+.searching-card {
+  padding: 38px 26px 30px 26px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.searching-radar {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.radar-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--piratas-gold);
+  opacity: 0;
+  animation: radar-wave 2.2s infinite ease-out;
+}
+
+.ring-1 { width: 50px; height: 50px; animation-delay: 0s; }
+.ring-2 { width: 88px; height: 88px; animation-delay: 0.7s; }
+.ring-3 { width: 126px; height: 126px; animation-delay: 1.4s; }
+
+.pulse-center {
+  width: 58px;
+  height: 58px;
+  background: var(--gradient-pirata);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  font-size: 24px;
+  box-shadow: 0 0 28px rgba(255, 170, 0, 0.6);
+  z-index: 5;
+}
+
+.searching-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 900;
+  color: #FFF;
+}
+
+.searching-desc {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  max-width: 320px;
+}
+
+.searching-vehicle-info {
+  margin-top: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  justify-content: center;
+}
+
+.searching-icon-wrap {
+  font-size: 26px;
+  color: var(--piratas-gold);
+}
+
+.searching-vehicle-details h4 {
+  font-size: 15px;
+  font-weight: 800;
+  color: #FFF;
+}
+
+.searching-price {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--piratas-cyan);
+}
+
+.searching-progress-bar {
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 24px 0 20px 0;
+}
+
+.progress-fill {
+  width: 35%;
+  height: 100%;
+  background: var(--gradient-pirata);
+  border-radius: 4px;
+  animation: search-progress 2.5s infinite ease-in-out;
+}
+
+@keyframes search-progress {
+  0% { transform: translateX(-100%); width: 30%; }
+  50% { transform: translateX(150%); width: 60%; }
+  100% { transform: translateX(350%); width: 30%; }
+}
+
+.btn-cancel-search {
+  background: transparent;
+  border: 1.5px solid var(--border-medium);
+  color: var(--text-muted);
+  padding: 11px 24px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-main);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.2s;
+}
+
+.btn-cancel-search:hover {
+  background: rgba(255, 51, 68, 0.15);
+  border-color: var(--piratas-danger);
+  color: var(--piratas-danger);
+}
+
+/* ==========================================================================
+   ACTIVE RIDE FLOATING CARD (ON MAP)
+   ========================================================================== */
+.active-ride-floating-card {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  width: calc(100% - 48px);
+  max-width: 440px;
+  background: rgba(14, 18, 28, 0.95);
+  backdrop-filter: var(--blur-panel);
+  -webkit-backdrop-filter: var(--blur-panel);
+  border: 1.5px solid var(--piratas-gold);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: 0 0 30px rgba(255, 170, 0, 0.25), var(--shadow-lg);
+  z-index: 700;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: slideUp 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.ride-status-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 12px;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-live-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--piratas-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--piratas-cyan);
+  animation: pulse-dot 1.2s infinite;
+}
+
+.status-text {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #FFF;
+}
+
+.ride-eta-badge {
+  background: rgba(0, 240, 255, 0.15);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  color: var(--piratas-cyan);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+}
+
+.ride-driver-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.driver-photo-wrap {
+  position: relative;
+  width: 56px;
+  height: 56px;
+}
+
+.driver-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--piratas-gold);
+}
+
+.driver-rating-pill {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #111622;
+  border: 1px solid var(--piratas-gold);
+  border-radius: var(--radius-full);
+  font-size: 10px;
+  font-weight: 900;
+  padding: 1px 7px;
+  color: #FFF;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.driver-main-info {
+  flex: 1;
+}
+
+.driver-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: #FFF;
+}
+
+.driver-car-desc {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.plate-number {
+  background: #202738;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--piratas-gold);
+  font-weight: 800;
+}
+
+.driver-trips-info {
+  font-size: 11px;
+  color: var(--piratas-cyan);
+  display: block;
+  margin-top: 3px;
+}
+
+.driver-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-circle-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.call-btn {
+  background: rgba(0, 230, 118, 0.15);
+  color: var(--piratas-neon-green);
+  border-color: rgba(0, 230, 118, 0.35);
+}
+
+.call-btn:hover {
+  background: var(--piratas-neon-green);
+  color: #000;
+}
+
+.chat-btn {
+  background: rgba(0, 240, 255, 0.15);
+  color: var(--piratas-cyan);
+  border-color: rgba(0, 240, 255, 0.35);
+}
+
+.chat-btn:hover {
+  background: var(--piratas-cyan);
+  color: #000;
+}
+
+.chat-unread-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: var(--piratas-danger);
+  color: #FFF;
+  font-size: 9px;
+  font-weight: 900;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ride-destination-preview {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+}
+
+.dest-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+}
+
+.dest-item span {
+  color: #FFF;
+  font-weight: 600;
+}
+
+.ride-bottom-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 12px;
+}
+
+.ride-fixed-fare span {
+  font-size: 11px;
+  color: var(--text-dim);
+  display: block;
+}
+
+.ride-fixed-fare strong {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--piratas-gold);
+}
+
+.ride-fixed-fare small {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.ride-ctrl-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-ride-ctrl {
+  padding: 9px 16px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-main);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.btn-safety-mini {
+  background: rgba(255, 51, 68, 0.15);
+  border-color: rgba(255, 51, 68, 0.35);
+  color: var(--piratas-danger);
+}
+
+.btn-cancel-trip {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.btn-cancel-trip:hover {
+  background: rgba(255, 51, 68, 0.2);
+  color: var(--piratas-danger);
+}
+
+/* ==========================================================================
+   IN-APP CHAT MODAL
+   ========================================================================== */
+.chat-card {
+  max-width: 490px;
+  height: 560px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chat-driver-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-driver-info img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--piratas-gold);
+}
+
+.chat-driver-info h4 {
+  font-size: 15px;
+  font-weight: 800;
+  color: #FFF;
+}
+
+.chat-driver-status {
+  font-size: 11.5px;
+  color: var(--piratas-cyan);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot-online {
+  width: 6px;
+  height: 6px;
+  background: var(--piratas-cyan);
+  border-radius: 50%;
+}
+
+.chat-messages-container {
+  flex: 1;
+  padding: 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #0B0E17;
+}
+
+.chat-msg {
+  max-width: 78%;
+  padding: 11px 16px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  position: relative;
+  animation: fadeIn 0.2s ease;
+}
+
+.chat-msg.driver {
+  align-self: flex-start;
+  background: #1B2234;
+  color: #FFF;
+  border-bottom-left-radius: 4px;
+  border: 1px solid var(--border-subtle);
+}
+
+.chat-msg.passenger {
+  align-self: flex-end;
+  background: var(--gradient-pirata);
+  color: #000;
+  font-weight: 600;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-time {
+  font-size: 10px;
+  opacity: 0.75;
+  display: block;
+  margin-top: 4px;
+  text-align: right;
+}
+
+.chat-quick-replies {
+  padding: 9px 18px;
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  background: #111624;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.quick-chip {
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  border-radius: var(--radius-full);
+  color: var(--text-muted);
+  padding: 6px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quick-chip:hover {
+  background: var(--piratas-gold);
+  color: #000;
+}
+
+.chat-input-form {
+  padding: 14px 18px;
+  display: flex;
+  gap: 10px;
+  background: #121724;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.chat-input-form input {
+  flex: 1;
+  background: #0A0D15;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  padding: 11px 18px;
+  color: #FFF;
+  font-family: var(--font-main);
+  font-size: 13.5px;
+  outline: none;
+}
+
+.chat-input-form input:focus {
+  border-color: var(--piratas-gold);
+}
+
+.btn-send-chat {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--gradient-pirata);
+  border: none;
+  color: #000;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+.btn-send-chat:hover {
+  transform: scale(1.08);
+}
+
+/* ==========================================================================
+   INCOMING RIDE MODAL (DRIVER MODE)
+   ========================================================================== */
+.driver-request-card {
+  padding: 26px;
+  text-align: center;
+}
+
+.request-timer-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.timer-progress {
+  width: 100%;
+  height: 100%;
+  background: var(--piratas-cyan);
+  animation: countdown 15s linear forwards;
+}
+
+@keyframes countdown {
+  from { width: 100%; background: var(--piratas-cyan); }
+  50% { background: var(--piratas-gold); }
+  to { width: 0%; background: var(--piratas-danger); }
+}
+
+.request-badge {
+  background: rgba(255, 170, 0, 0.15);
+  border: 1px solid var(--piratas-gold);
+  color: var(--piratas-gold);
+  font-size: 11px;
+  font-weight: 900;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.8px;
+}
+
+.request-price {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 900;
+  color: #FFF;
+  margin-top: 10px;
+}
+
+.request-distance {
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.request-passenger-info {
+  margin: 20px 0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+}
+
+.req-passenger-img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--piratas-gold);
+}
+
+.request-passenger-info h4 {
+  font-size: 15px;
+  font-weight: 800;
+  color: #FFF;
+}
+
+.request-passenger-info span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.request-route-box {
+  background: #0B0E17;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.req-route-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.req-route-point i {
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.req-route-point small {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--text-dim);
+  display: block;
+}
+
+.req-route-point strong {
+  font-size: 13.5px;
+  color: #FFF;
+}
+
+.request-action-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-request-reject {
+  flex: 1;
+  height: 50px;
+  background: rgba(255, 51, 68, 0.15);
+  border: 1.5px solid rgba(255, 51, 68, 0.35);
+  color: var(--piratas-danger);
+  border-radius: var(--radius-md);
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: all 0.2s;
+}
+
+.btn-request-accept {
+  flex: 2;
+  height: 50px;
+  background: var(--gradient-pirata);
+  border: none;
+  color: #000;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 20px rgba(255, 170, 0, 0.4);
+  transition: all 0.2s;
+}
+
+.btn-request-accept:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 26px rgba(255, 170, 0, 0.6);
+}
+
+/* ==========================================================================
+   PAYMENT, PROMO, SAFETY & HISTORY MODALS
+   ========================================================================== */
+.payment-methods-card, .promo-card, .safety-card, .history-card, .rating-card {
+  padding: 26px;
+}
+
+.payment-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.payment-option-item {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.payment-option-item:hover {
+  border-color: var(--border-medium);
+  background: var(--bg-card-hover);
+}
+
+.payment-option-item.selected {
+  border-color: var(--piratas-gold);
+  background: rgba(255, 170, 0, 0.1);
+  box-shadow: 0 0 16px rgba(255, 170, 0, 0.2);
+}
+
+.option-icon-box {
+  font-size: 24px;
+  width: 42px;
+  text-align: center;
+}
+
+.option-details {
+  flex: 1;
+}
+
+.option-details h4 {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #FFF;
+}
+
+.option-details p {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.check-indicator {
+  font-size: 19px;
+  color: var(--text-dim);
+}
+
+.payment-option-item.selected .check-indicator {
+  color: var(--piratas-gold);
+}
+
+/* Promo Modal */
+.promo-body {
+  margin-top: 16px;
+}
+
+.promo-body p {
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.promo-input-row {
+  display: flex;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.promo-input-row input {
+  flex: 1;
+  background: #0B0E16;
+  border: 1.5px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  color: #FFF;
+  font-family: var(--font-main);
+  font-size: 14.5px;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.btn-apply-promo {
+  background: var(--gradient-pirata);
+  border: none;
+  color: #000;
+  padding: 0 22px;
+  border-radius: var(--radius-md);
+  font-weight: 900;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.available-promos-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.available-promos-box h4 {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.promo-item-sample {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0B0E16;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+}
+
+.code-badge {
+  background: rgba(255, 170, 0, 0.2);
+  color: var(--piratas-gold);
+  font-weight: 900;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.btn-copy-code {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: #FFF;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   RATING & COMPLETION MODAL
+   ========================================================================== */
+.rating-card {
+  text-align: center;
+}
+
+.rating-celebration-icon {
+  font-size: 52px;
+  color: var(--piratas-gold);
+  margin-bottom: 14px;
+  filter: drop-shadow(0 0 16px rgba(255, 170, 0, 0.5));
+}
+
+.rating-card h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 900;
+  color: #FFF;
+}
+
+.rating-subtitle {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.receipt-summary-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+}
+
+.receipt-price {
+  font-size: 18px;
+  color: var(--piratas-gold);
+}
+
+.star-rating-container {
+  margin: 18px 0;
+}
+
+.star-rating-container p {
+  font-size: 14px;
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.stars-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0 8px 0;
+}
+
+.star-btn {
+  font-size: 28px;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.star-btn:hover,
+.star-btn.active {
+  color: var(--piratas-gold);
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 8px rgba(255, 170, 0, 0.6));
+}
+
+.rating-label-text {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.tip-selection-box {
+  margin: 18px 0 22px 0;
+  text-align: left;
+}
+
+.tip-selection-box span {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.tip-buttons-row {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-tip {
+  flex: 1;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: #FFF;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-tip.active {
+  background: rgba(255, 170, 0, 0.2);
+  border-color: var(--piratas-gold);
+  color: var(--piratas-gold);
+  box-shadow: 0 0 12px rgba(255, 170, 0, 0.3);
+}
+
+/* ==========================================================================
+   SAFETY & EMERGENCY MODAL
+   ========================================================================== */
+.safety-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 19px;
+}
+
+.safety-desc {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+.emergency-numbers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.emergency-contact-item {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s;
+}
+
+.emergency-contact-item:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--piratas-danger);
+}
+
+.em-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.em-icon.police { background: rgba(0, 240, 255, 0.18); color: var(--piratas-cyan); }
+.em-icon.transit { background: rgba(255, 170, 0, 0.18); color: var(--piratas-gold); }
+.em-icon.ambulance { background: rgba(255, 51, 68, 0.18); color: var(--piratas-danger); }
+
+.em-info {
+  flex: 1;
+}
+
+.em-info h4 {
+  font-size: 14px;
+  font-weight: 800;
+  color: #FFF;
+}
+
+.em-info p {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.btn-call-em {
+  background: rgba(255, 51, 68, 0.15);
+  color: var(--piratas-danger);
+  border: 1px solid rgba(255, 51, 68, 0.35);
+  padding: 7px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.share-trip-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-top: 14px;
+}
+
+.share-trip-box h4 {
+  font-size: 14px;
+  font-weight: 800;
+  color: #FFF;
+}
+
+.share-trip-box p {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 5px 0 12px 0;
+}
+
+.btn-share-whatsapp {
+  width: 100%;
+  background: #25D366;
+  border: none;
+  color: #000;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-main);
+  font-size: 13.5px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   HISTORY LIST MODAL
+   ========================================================================== */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.history-item {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.history-item-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.history-vehicle {
+  font-weight: 800;
+  color: #FFF;
+}
+
+.history-price {
+  font-weight: 900;
+  color: var(--piratas-gold);
+}
+
+.history-route {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.history-date {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATIONS
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  top: 80px;
+  right: 24px;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  background: #141926;
+  border: 1.5px solid var(--border-medium);
+  border-left: 5px solid var(--piratas-gold);
+  border-radius: var(--radius-md);
+  padding: 14px 20px;
+  color: #FFF;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: slideInRight 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+  pointer-events: auto;
+}
+
+.toast.success { border-left-color: var(--piratas-neon-green); }
+.toast.warning { border-left-color: var(--piratas-gold); }
+.toast.info { border-left-color: var(--piratas-cyan); }
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ==========================================================================
+   CUSTOM LEAFLET MAP MARKERS
+   ========================================================================== */
+.custom-map-pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pin-bubble {
+  background: #111520;
+  color: #FFF;
+  padding: 5px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+  border: 1.5px solid var(--piratas-gold);
+}
+
+.pin-bubble.pickup {
+  border-color: var(--piratas-cyan);
+}
+
+.pin-icon-wrapper {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--gradient-pirata);
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 0 16px rgba(255, 170, 0, 0.6);
+  margin-top: 2px;
+}
+
+.pin-icon-wrapper.pickup {
+  background: var(--piratas-cyan);
+  box-shadow: 0 0 16px var(--piratas-cyan);
+}
+
+.driver-marker-car {
+  width: 38px;
+  height: 38px;
+  background: #101420;
+  border: 2px solid var(--piratas-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--piratas-gold);
+  font-size: 17px;
+  box-shadow: 0 0 14px rgba(255, 170, 0, 0.5);
+  transition: transform 0.4s ease-out;
+}
+
+.driver-marker-moto {
+  width: 36px;
+  height: 36px;
+  background: #101420;
+  border: 2px solid var(--piratas-cyan);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--piratas-cyan);
+  font-size: 16px;
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.5);
+}
+
+/* Utilities */
+.hidden { display: none !important; }
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MOBILE ADAPTATION)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .app-header {
+    height: 58px;
+    padding: 0 14px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .main-content {
+    flex-direction: column;
+    height: calc(100vh - 58px);
+  }
+
+  .booking-panel {
+    width: 100%;
+    height: 55%;
+    max-height: 80%;
+    border-left: none;
+    border-top: 1.5px solid var(--border-subtle);
+    border-top-left-radius: var(--radius-lg);
+    border-top-right-radius: var(--radius-lg);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+  }
+
+  .panel-drag-handle {
+    display: flex;
+  }
+
+  .panel-content {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .pailon-info-chip {
+    top: 12px;
+    left: 12px;
+    padding: 5px 12px;
+  }
+
+  .map-floating-controls {
+    top: 12px;
+    right: 12px;
+  }
+
+  .active-ride-floating-card {
+    left: 12px;
+    bottom: 12px;
+    width: calc(100% - 24px);
+  }
+
+  .driver-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}

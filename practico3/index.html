@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#07090E">
+  <meta name="description" content="PIRATAS Pailón - Tu aplicación oficial de movilidad y transporte en Pailón, Santa Cruz, Bolivia. Motos, Taxis, Encomiendas y Carga Agropecuaria.">
+  <title>PIRATAS Pailón | Movilidad Rápida y Segura 🏴‍☠️🇧🇴</title>
+
+  <!-- Favicon / App Icon -->
+  <link rel="icon" type="image/jpeg" href="assets/logo_moto.jpg">
+  <link rel="apple-touch-icon" href="assets/logo_moto.jpg">
+
+  <!-- Google Fonts: Syne / Plus Jakarta Sans / Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Pro / Free CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-obsidian">
+  <div class="app-layout">
+    
+    <!-- Top Navigation Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="brand-logo" id="brandLogo">
+          <div class="brand-emblem brand-emblem-moto">
+            <img src="assets/logo_moto.jpg" alt="PIRATAS Honda CBR Moto" class="brand-moto-img">
+            <div class="emblem-glow"></div>
+          </div>
+          <div class="brand-text-group">
+            <span class="brand-piratas">PIRATAS</span>
+            <span class="brand-sub">PAILÓN • BOLIVIA</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <div class="mode-switch-container">
+          <button class="mode-btn active" id="btnModePassenger" title="Modo Pasajero">
+            <i class="fa-solid fa-compass"></i> <span>Pasajero</span>
+          </button>
+          <button class="mode-btn" id="btnModeDriver" title="Modo Conductor">
+            <i class="fa-solid fa-taxi"></i> <span>Capitán / Chofer</span>
+            <span class="pulse-indicator"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button class="icon-btn btn-sos-header" id="btnSafety" title="Seguridad y Auxilio SOS">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span class="badge-sos">SOS</span>
+        </button>
+        <button class="icon-btn" id="btnHistory" title="Bitácora de Viajes">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+        </button>
+        <div class="user-avatar" id="btnProfile" title="Perfil de Usuario">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Avatar" id="userAvatarImg">
+          <span class="vip-crown"><i class="fa-solid fa-crown"></i></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content (Map & Interactive Panels) -->
+    <main class="main-content">
+      
+      <!-- Interactive Leaflet Map Container -->
+      <div id="map-container" class="map-wrapper">
+        <div id="map"></div>
+
+        <!-- Floating Map Overlay Controls -->
+        <div class="map-floating-controls">
+          <button class="map-float-btn" id="btnLocateMe" title="Mi Ubicación Actual">
+            <i class="fa-solid fa-crosshairs"></i>
+          </button>
+          <button class="map-float-btn" id="btnResetView" title="Centrar Pailón">
+            <i class="fa-solid fa-location-arrow"></i>
+          </button>
+          <button class="map-float-btn" id="btnToggleTraffic" title="Ver Flota Piratas Activa">
+            <i class="fa-solid fa-car-side"></i>
+            <span class="active-dot"></span>
+          </button>
+        </div>
+
+        <!-- Live Pailón Telemetry Chip -->
+        <div class="pailon-info-chip" id="pailonInfoChip">
+          <div class="weather-icon"><i class="fa-solid fa-satellite-dish text-neon"></i></div>
+          <div class="weather-text">
+            <span class="temp">RADAR ACTIVO</span>
+            <span class="city">Pailón • Río Grande</span>
+          </div>
+          <div class="status-badge live">
+            <span class="blinking-dot"></span> 9 Flotas Piratas
+          </div>
+        </div>
+      </div>
+
+      <!-- PASSENGER BOOKING PANEL -->
+      <aside class="booking-panel" id="passengerPanel">
+        <div class="panel-drag-handle">
+          <span class="handle-bar"></span>
+        </div>
+
+        <div class="panel-content">
+          
+          <!-- STEP 1: ROUTE SEARCH -->
+          <section class="section-route-inputs" id="sectionRouteInput">
+            <div class="section-header">
+              <div class="header-badge-pill">
+                <i class="fa-solid fa-anchor"></i> Red de Transporte Pailón
+              </div>
+              <h1 class="panel-title">¿Cuál es tu destino, Pirata?</h1>
+              <p class="panel-subtitle">Selecciona tu ruta o presiona cualquier punto del mapa</p>
+            </div>
+
+            <!-- Route Input Group -->
+            <div class="route-input-group">
+              <div class="route-indicators">
+                <div class="indicator-dot origin"></div>
+                <div class="indicator-line"></div>
+                <div class="indicator-dot destination"></div>
+              </div>
+
+              <div class="inputs-wrapper">
+                <div class="input-box origin-box">
+                  <i class="fa-solid fa-circle-dot input-icon text-cyan"></i>
+                  <input type="text" id="inputOrigin" placeholder="Punto de partida en Pailón..." value="Plaza Principal 13 de Mayo, Pailón" autocomplete="off">
+                  <button class="input-action-btn" id="btnClearOrigin" title="Limpiar"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div class="input-box destination-box">
+                  <i class="fa-solid fa-location-dot input-icon text-gold"></i>
+                  <input type="text" id="inputDestination" placeholder="¿Hacia dónde zarpamos? (Mercado, Terminal, Silos...)" autocomplete="off">
+                  <button class="input-action-btn" id="btnClearDest" title="Limpiar"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+              </div>
+
+              <button class="swap-locations-btn" id="btnSwapLocations" title="Invertir ruta">
+                <i class="fa-solid fa-arrow-down-up-across-line"></i>
+              </button>
+            </div>
+
+            <!-- Quick Landmarks in Pailón -->
+            <div class="quick-places-container">
+              <span class="quick-label"><i class="fa-solid fa-compass"></i> Destinos Populares en Pailón:</span>
+              <div class="quick-chips-scroll" id="quickPlacesList">
+                <!-- Populated dynamically via JS -->
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 2: FLEET CATEGORIES -->
+          <section class="section-vehicles" id="sectionVehicles">
+            <div class="section-label-row">
+              <span class="section-label">Flota Oficial Piratas</span>
+              <span class="tag-guarantee"><i class="fa-solid fa-shield-check"></i> Tarifa Fija Garantizada</span>
+            </div>
+
+            <div class="vehicle-cards-grid" id="vehicleCardsGrid">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </section>
+
+          <!-- STEP 3: PAYMENT & PROMO -->
+          <section class="section-payment-promo" id="sectionPayment">
+            <div class="payment-promo-row">
+              <!-- Payment Method Trigger -->
+              <div class="dropdown-trigger-btn" id="btnSelectPayment">
+                <div class="payment-icon-wrapper" id="currentPaymentIcon">
+                  <i class="fa-solid fa-money-bill-wave text-cyan"></i>
+                </div>
+                <div class="payment-info">
+                  <span class="payment-label">Método de Pago</span>
+                  <span class="payment-name" id="currentPaymentName">Efectivo en Bs</span>
+                </div>
+                <i class="fa-solid fa-chevron-right chevron-icon"></i>
+              </div>
+
+              <!-- Promo Code Trigger -->
+              <button class="promo-trigger-btn" id="btnOpenPromo">
+                <i class="fa-solid fa-tags"></i>
+                <span id="promoButtonText">Cupón</span>
+              </button>
+            </div>
+
+            <!-- Discount Banner -->
+            <div class="discount-applied-banner hidden" id="discountBanner">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>¡Descuento Pirata del <b id="discountPercent">20%</b> activado con <b id="appliedPromoCode">PIRATA2026</b>!</span>
+              <button class="btn-remove-discount" id="btnRemovePromo"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+          </section>
+
+          <!-- STEP 4: STATS & ACTION BUTTON -->
+          <section class="section-action-btn">
+            <div class="trip-quick-stats hidden" id="tripQuickStats">
+              <div class="stat-item"><i class="fa-solid fa-route"></i> <span id="tripDistance">-- km</span></div>
+              <div class="stat-item"><i class="fa-solid fa-stopwatch"></i> <span id="tripDuration">-- min</span></div>
+              <div class="stat-item price-stat"><span class="currency">Bs</span> <span id="tripFinalPrice">--</span></div>
+            </div>
+
+            <button class="btn-primary-piratas" id="btnOrderRide" disabled>
+              <span class="btn-spinner hidden" id="orderSpinner"></span>
+              <span class="btn-icon"><i class="fa-solid fa-skull-crossbones"></i></span>
+              <span class="btn-text" id="orderButtonText">Elige tu Destino para Zarpar</span>
+            </button>
+          </section>
+
+        </div>
+      </aside>
+
+      <!-- CAPTAIN / DRIVER MODE DASHBOARD -->
+      <aside class="booking-panel driver-panel hidden" id="driverPanel">
+        <div class="panel-drag-handle">
+          <span class="handle-bar"></span>
+        </div>
+
+        <div class="driver-dashboard">
+          <!-- Captain Status Header -->
+          <div class="driver-status-card">
+            <div class="driver-profile-info">
+              <div class="driver-avatar-ring">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" alt="Capitán Chofer Pailón">
+                <span class="online-status-dot"></span>
+              </div>
+              <div class="driver-details">
+                <h3>Capitán Carlos Justiniano</h3>
+                <span class="driver-vehicle-badge"><i class="fa-solid fa-motorcycle"></i> Torito Pirata Veloz • 4821-XRT</span>
+                <div class="rating-stars">
+                  <i class="fa-solid fa-star text-gold"></i> <b>4.97</b> <span class="rides-count">(640 travesías)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="driver-toggle-wrapper">
+              <label class="switch">
+                <input type="checkbox" id="driverOnlineToggle" checked>
+                <span class="slider round"></span>
+              </label>
+              <span class="driver-status-text" id="driverOnlineStatusText">CONECTADO</span>
+            </div>
+          </div>
+
+          <!-- Driver Daily Metrics -->
+          <div class="driver-metrics-grid">
+            <div class="metric-card">
+              <div class="metric-icon"><i class="fa-solid fa-sack-dollar text-gold"></i></div>
+              <div class="metric-data">
+                <span class="metric-title">Ganancia Hoy</span>
+                <span class="metric-value">Bs <b id="driverEarnings">180.00</b></span>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon"><i class="fa-solid fa-compass text-cyan"></i></div>
+              <div class="metric-data">
+                <span class="metric-title">Carreras Piratas</span>
+                <span class="metric-value"><b id="driverTripsCount">18</b> completadas</span>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon"><i class="fa-solid fa-hourglass-half text-neon"></i></div>
+              <div class="metric-data">
+                <span class="metric-title">En Servicio</span>
+                <span class="metric-value">5h 10m</span>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon"><i class="fa-solid fa-fire text-danger"></i></div>
+              <div class="metric-data">
+                <span class="metric-title">Zona Caliente</span>
+                <span class="metric-value text-gold">Mercado & Plaza</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Radar Waiting Box -->
+          <div class="driver-radar-box" id="driverRadarBox">
+            <div class="radar-animation">
+              <div class="radar-circle circle-1"></div>
+              <div class="radar-circle circle-2"></div>
+              <div class="radar-circle circle-3"></div>
+              <i class="fa-solid fa-skull-crossbones radar-icon"></i>
+            </div>
+            <h4>Esperando pasajeros en Pailón...</h4>
+            <p>El radar de <b>PIRATAS</b> rastrea solicitudes automáticas en toda la zona urbana y Bioceánica.</p>
+            <button class="btn-secondary-action" id="btnSimulateRideRequest">
+              <i class="fa-solid fa-bell"></i> Simular Solicitud Entrante
+            </button>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+
+    <!-- MODAL: SEARCHING PIRATA UNIT -->
+    <div class="modal-overlay hidden" id="modalSearching">
+      <div class="modal-card searching-card">
+        <div class="searching-radar">
+          <div class="radar-ring ring-1"></div>
+          <div class="radar-ring ring-2"></div>
+          <div class="radar-ring ring-3"></div>
+          <div class="pulse-center">
+            <i class="fa-solid fa-skull-crossbones"></i>
+          </div>
+        </div>
+
+        <h2 class="searching-title">Rastreando Unidad Pirata...</h2>
+        <p class="searching-desc">Buscando al capitán más cercano en el mapa de Pailón.</p>
+
+        <div class="searching-vehicle-info" id="searchingVehicleInfo">
+          <div class="searching-icon-wrap">
+            <i class="fa-solid fa-motorcycle searching-icon" id="searchingVehicleIcon"></i>
+          </div>
+          <div class="searching-vehicle-details">
+            <h4 id="searchingVehicleName">Pirata Moto Express</h4>
+            <span class="searching-price" id="searchingVehiclePrice">Bs 4.00</span>
+          </div>
+        </div>
+
+        <div class="searching-progress-bar">
+          <div class="progress-fill" id="searchProgressFill"></div>
+        </div>
+
+        <button class="btn-cancel-search" id="btnCancelSearch">
+          <i class="fa-solid fa-xmark"></i> Cancelar Solicitud
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL: ACTIVE RIDE IN PROGRESS -->
+    <div class="active-ride-floating-card hidden" id="activeRideCard">
+      <div class="ride-status-header">
+        <div class="status-indicator">
+          <span class="status-live-dot"></span>
+          <span class="status-text" id="activeRideStatusText">Tu Pirata viene navegando</span>
+        </div>
+        <div class="ride-eta-badge" id="activeRideETA">Llega en 2 min</div>
+      </div>
+
+      <div class="ride-driver-row">
+        <div class="driver-photo-wrap">
+          <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=120&auto=format&fit=crop&q=80" alt="Conductor Pirata" id="activeDriverPhoto">
+          <span class="driver-rating-pill"><i class="fa-solid fa-star text-gold"></i> <span id="activeDriverRating">4.9</span></span>
+        </div>
+
+        <div class="driver-main-info">
+          <h3 class="driver-name" id="activeDriverName">Cap. Rolando Vaca</h3>
+          <p class="driver-car-desc" id="activeDriverCar">Toyota Caldina • <b class="plate-number" id="activeDriverPlate">3948-LNP</b></p>
+          <span class="driver-trips-info"><i class="fa-solid fa-shield-halved text-cyan"></i> Capitán Certificado PIRATAS Pailón</span>
+        </div>
+
+        <div class="driver-actions">
+          <button class="action-circle-btn call-btn" id="btnCallDriver" title="Llamar al capitán">
+            <i class="fa-solid fa-phone"></i>
+          </button>
+          <button class="action-circle-btn chat-btn" id="btnOpenChat" title="Chat de a bordo">
+            <i class="fa-solid fa-comment-dots"></i>
+            <span class="chat-unread-badge hidden" id="chatUnreadDot">1</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="ride-destination-preview">
+        <div class="dest-item">
+          <i class="fa-solid fa-circle-dot text-cyan"></i>
+          <span id="activeRideOriginText">Plaza 13 de Mayo</span>
+        </div>
+        <div class="dest-item">
+          <i class="fa-solid fa-location-dot text-gold"></i>
+          <span id="activeRideDestText">Mercado Municipal</span>
+        </div>
+      </div>
+
+      <div class="ride-bottom-actions">
+        <div class="ride-fixed-fare">
+          <span>Tarifa Pactada:</span>
+          <strong id="activeRidePrice">Bs 7.00</strong>
+          <small id="activeRidePaymentMethod">(Efectivo)</small>
+        </div>
+
+        <div class="ride-ctrl-buttons">
+          <button class="btn-ride-ctrl btn-safety-mini" id="btnSosActiveRide">
+            <i class="fa-solid fa-shield-halved"></i> SOS
+          </button>
+          <button class="btn-ride-ctrl btn-cancel-trip" id="btnCancelActiveRide">
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: INCOMING RIDE REQUEST (DRIVER MODE) -->
+    <div class="modal-overlay hidden" id="modalDriverRequest">
+      <div class="modal-card driver-request-card">
+        <div class="request-timer-bar">
+          <div class="timer-progress" id="driverRequestTimer"></div>
+        </div>
+
+        <div class="request-header">
+          <span class="request-badge">¡NUEVA SOLICITUD PIRATAS!</span>
+          <h2 class="request-price">Bs <span id="incomingFare">15.00</span></h2>
+          <span class="request-distance" id="incomingDist">2.8 km • ~7 min</span>
+        </div>
+
+        <div class="request-passenger-info">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80" alt="Pasajera" class="req-passenger-img">
+          <div>
+            <h4 id="incomingPassengerName">María Fernanda Aguilera</h4>
+            <span><i class="fa-solid fa-star text-gold"></i> 5.0 • Pago en Efectivo</span>
+          </div>
+        </div>
+
+        <div class="request-route-box">
+          <div class="req-route-point">
+            <i class="fa-solid fa-circle text-cyan"></i>
+            <div>
+              <small>EMBARQUE EN:</small>
+              <strong id="incomingPickup">Plaza Principal 13 de Mayo</strong>
+            </div>
+          </div>
+          <div class="req-route-point">
+            <i class="fa-solid fa-location-dot text-gold"></i>
+            <div>
+              <small>DESTINO:</small>
+              <strong id="incomingDropoff">Silos Agroindustriales Pailón</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="request-action-buttons">
+          <button class="btn-request-reject" id="btnRejectDriverRide">
+            <i class="fa-solid fa-xmark"></i> Rechazar
+          </button>
+          <button class="btn-request-accept" id="btnAcceptDriverRide">
+            <i class="fa-solid fa-check"></i> ACEPTAR VIAJE
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: IN-APP CHAT WITH CAPTAIN -->
+    <div class="modal-overlay hidden" id="modalChat">
+      <div class="modal-card chat-card">
+        <div class="chat-header">
+          <div class="chat-driver-info">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80" alt="Capitán Chofer" id="chatDriverImg">
+            <div>
+              <h4 id="chatDriverName">Cap. Rolando Vaca</h4>
+              <span class="chat-driver-status"><span class="dot-online"></span> En camino a tu ubicación</span>
+            </div>
+          </div>
+          <button class="btn-close-modal" id="btnCloseChat"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="chat-messages-container" id="chatMessagesList">
+          <!-- Dynamically populated -->
+        </div>
+
+        <div class="chat-quick-replies">
+          <button class="quick-chip" data-msg="¡Listo mi capitán, ya salgo!">🏴‍☠️ Ya salgo</button>
+          <button class="quick-chip" data-msg="Estoy en la esquina con polera roja">📍 En la esquina</button>
+          <button class="quick-chip" data-msg="¿En cuántos minutos llega?">⏱️ ¿Cuánto falta?</button>
+          <button class="quick-chip" data-msg="Tengo cambio exacto">💵 Tengo cambio</button>
+        </div>
+
+        <form class="chat-input-form" id="chatForm">
+          <input type="text" id="chatInputText" placeholder="Mensaje para el chofer..." autocomplete="off">
+          <button type="submit" class="btn-send-chat" id="btnSendChat">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: PAYMENT METHOD -->
+    <div class="modal-overlay hidden" id="modalPayment">
+      <div class="modal-card payment-methods-card">
+        <div class="modal-header">
+          <h3>Selecciona Método de Pago</h3>
+          <button class="btn-close-modal" id="btnClosePayment"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="payment-options-list">
+          <div class="payment-option-item selected" data-method="cash" data-name="Efectivo en Bs" data-icon="fa-money-bill-wave" data-color="text-cyan">
+            <div class="option-icon-box text-cyan"><i class="fa-solid fa-money-bill-wave"></i></div>
+            <div class="option-details">
+              <h4>Efectivo en Bolivianos (Bs)</h4>
+              <p>Paga directamente al capitán al llegar</p>
+            </div>
+            <i class="fa-solid fa-circle-check check-indicator"></i>
+          </div>
+
+          <div class="payment-option-item" data-method="qr" data-name="QR Simple / Transferencia" data-icon="fa-qrcode" data-color="text-gold">
+            <div class="option-icon-box text-gold"><i class="fa-solid fa-qrcode"></i></div>
+            <div class="option-details">
+              <h4>QR Simple Bolivia (Cualquier Banco / Tigo Money)</h4>
+              <p>Escaneo rápido digital sin dinero físico</p>
+            </div>
+            <i class="fa-solid fa-circle check-indicator"></i>
+          </div>
+
+          <div class="payment-option-item" data-method="card" data-name="Tarjeta Débito / Crédito" data-icon="fa-credit-card" data-color="text-neon">
+            <div class="option-icon-box text-neon"><i class="fa-solid fa-credit-card"></i></div>
+            <div class="option-details">
+              <h4>Tarjeta Visa / Mastercard</h4>
+              <p>Pago protegido con débito o crédito</p>
+            </div>
+            <i class="fa-solid fa-circle check-indicator"></i>
+          </div>
+        </div>
+
+        <button class="btn-primary-piratas" id="btnConfirmPaymentMethod">
+          Confirmar Método de Pago
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL: PROMO CODES -->
+    <div class="modal-overlay hidden" id="modalPromo">
+      <div class="modal-card promo-card">
+        <div class="modal-header">
+          <h3>Cupones de Descuento PIRATAS</h3>
+          <button class="btn-close-modal" id="btnClosePromo"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="promo-body">
+          <p>Ingresa un código promocional para tu siguiente carrera en Pailón.</p>
+
+          <div class="promo-input-row">
+            <input type="text" id="inputPromoCode" placeholder="Ej: PIRATA2026" maxlength="20">
+            <button class="btn-apply-promo" id="btnApplyPromoCode">Aplicar</button>
+          </div>
+
+          <div class="available-promos-box">
+            <h4>🏴‍☠️ Cupones de Pailón disponibles:</h4>
+            <div class="promo-item-sample" data-code="PIRATA2026">
+              <div class="code-badge">PIRATA2026</div>
+              <span>20% de descuento en tu travesía</span>
+              <button class="btn-copy-code">Usar</button>
+            </div>
+            <div class="promo-item-sample" data-code="BARCOPAILON">
+              <div class="code-badge">BARCOPAILON</div>
+              <span>15% de descuento en cualquier categoría</span>
+              <button class="btn-copy-code">Usar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: TRIP COMPLETED & RATING -->
+    <div class="modal-overlay hidden" id="modalRating">
+      <div class="modal-card rating-card">
+        <div class="rating-celebration-icon">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+
+        <h2>¡Llegaste a tu destino en Pailón!</h2>
+        <p class="rating-subtitle">Gracias por viajar con la flota oficial <b>PIRATAS</b></p>
+
+        <div class="receipt-summary-box">
+          <div class="receipt-row">
+            <span>Total Cobrado:</span>
+            <strong class="receipt-price" id="ratingFinalPrice">Bs 7.00</strong>
+          </div>
+          <div class="receipt-row text-muted">
+            <span>Método:</span>
+            <span id="ratingPaymentMethod">Efectivo</span>
+          </div>
+          <div class="receipt-row text-muted">
+            <span>Trayecto:</span>
+            <span id="ratingRouteSummary">Plaza 13 de Mayo ➔ Mercado</span>
+          </div>
+        </div>
+
+        <div class="star-rating-container">
+          <p>Califica el servicio de <b id="ratingDriverName">Cap. Rolando</b>:</p>
+          <div class="stars-row" id="starsRow">
+            <i class="fa-solid fa-star star-btn active" data-value="1"></i>
+            <i class="fa-solid fa-star star-btn active" data-value="2"></i>
+            <i class="fa-solid fa-star star-btn active" data-value="3"></i>
+            <i class="fa-solid fa-star star-btn active" data-value="4"></i>
+            <i class="fa-solid fa-star star-btn active" data-value="5"></i>
+          </div>
+          <span class="rating-label-text" id="ratingTextFeedback">¡Excelente capitán! ⭐⭐⭐⭐⭐</span>
+        </div>
+
+        <div class="tip-selection-box">
+          <span>¿Dejar propina al chofer?</span>
+          <div class="tip-buttons-row">
+            <button class="btn-tip" data-tip="0">Sin propina</button>
+            <button class="btn-tip active" data-tip="2">+2 Bs</button>
+            <button class="btn-tip" data-tip="5">+5 Bs</button>
+            <button class="btn-tip" data-tip="10">+10 Bs</button>
+          </div>
+        </div>
+
+        <button class="btn-primary-piratas" id="btnSubmitRating">
+          Finalizar y Enviar
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL: SAFETY SOS -->
+    <div class="modal-overlay hidden" id="modalSafety">
+      <div class="modal-card safety-card">
+        <div class="modal-header">
+          <div class="safety-title-wrap">
+            <i class="fa-solid fa-shield-halved text-danger"></i>
+            <h3>Escudo de Seguridad PIRATAS</h3>
+          </div>
+          <button class="btn-close-modal" id="btnCloseSafety"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="safety-content">
+          <p class="safety-desc">Monitoreo satelital y asistencia directa para todos los viajes en el municipio de Pailón.</p>
+
+          <div class="emergency-numbers-list">
+            <a href="tel:110" class="emergency-contact-item">
+              <div class="em-icon police"><i class="fa-solid fa-building-shield"></i></div>
+              <div class="em-info">
+                <h4>Policía Nacional / Módulo Pailón</h4>
+                <p>Central de emergencias y radiopatrulla</p>
+              </div>
+              <span class="btn-call-em"><i class="fa-solid fa-phone"></i> 110</span>
+            </a>
+
+            <a href="tel:160" class="emergency-contact-item">
+              <div class="em-icon transit"><i class="fa-solid fa-car-burst"></i></div>
+              <div class="em-info">
+                <h4>Organismo Operativo de Tránsito</h4>
+                <p>Carretera Bioceánica y puente Río Grande</p>
+              </div>
+              <span class="btn-call-em"><i class="fa-solid fa-phone"></i> 160</span>
+            </a>
+
+            <a href="tel:168" class="emergency-contact-item">
+              <div class="em-icon ambulance"><i class="fa-solid fa-truck-medical"></i></div>
+              <div class="em-info">
+                <h4>Hospital Virgen de Fátima Pailón</h4>
+                <p>Ambulancia y guardia médica 24/7</p>
+              </div>
+              <span class="btn-call-em"><i class="fa-solid fa-phone"></i> 168</span>
+            </a>
+          </div>
+
+          <div class="share-trip-box">
+            <h4><i class="fa-brands fa-whatsapp"></i> Compartir Bitácora de Viaje</h4>
+            <p>Envía tu ubicación GPS en vivo y los datos de tu chofer por WhatsApp a tus familiares.</p>
+            <button class="btn-share-whatsapp" id="btnShareTripWhatsApp">
+              <i class="fa-brands fa-whatsapp"></i> Compartir Ubicación por WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: TRIP HISTORY -->
+    <div class="modal-overlay hidden" id="modalHistory">
+      <div class="modal-card history-card">
+        <div class="modal-header">
+          <h3>Bitácora de Viajes en Pailón</h3>
+          <button class="btn-close-modal" id="btnCloseHistory"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="history-list" id="historyListContainer">
+          <!-- Populated from LocalStorage/JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
